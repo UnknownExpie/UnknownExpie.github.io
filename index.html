@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNKNØWNEXPIE</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 65% 25%, #2a3d54 0%, #152130 45%, #090e16 100%);
+            color: #f0f4f8;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Свечение луны на фоне */
+        .moon-glow {
+            position: absolute;
+            top: 12%;
+            right: 22%;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(235, 246, 255, 0.95) 0%, rgba(185, 218, 255, 0.4) 55%, transparent 75%);
+            box-shadow: 0 0 80px 30px rgba(160, 205, 255, 0.25);
+            animation: moonPulse 6s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Звезды */
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 20%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 35% 12%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 50% 35%, rgba(220,240,255,0.9), transparent),
+                radial-gradient(1px 1px at 80% 18%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1.5px 1.5px at 88% 45%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 22% 65%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1.5px 1.5px at 72% 75%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 42% 85%, rgba(255,255,255,0.5), transparent);
+            animation: starsTwinkle 5s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Контейнер чуть выше середины экрана */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 44px 48px;
+            margin-top: -6vh;
+            background: rgba(15, 24, 38, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(185, 215, 255, 0.16);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            text-shadow: 0 0 28px rgba(175, 215, 255, 0.55);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: rgba(205, 222, 245, 0.75);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 34px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 260px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #f4f8ff;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(190, 220, 255, 0.18);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: rgba(185, 218, 255, 0.16);
+            border-color: rgba(200, 228, 255, 0.5);
+            box-shadow: 0 10px 25px rgba(110, 165, 235, 0.25);
+        }
+
+        .btn:hover svg {
+            transform: scale(1.12);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes moonPulse {
+            from {
+                transform: scale(0.96);
+                opacity: 0.85;
+            }
+            to {
+                transform: scale(1.04);
+                opacity: 1;
+            }
+        }
+
+        @keyframes starsTwinkle {
+            from { opacity: 0.45; }
+            to { opacity: 0.95; }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 36px 28px;
+                width: 90%;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .buttons {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="moon-glow"></div>
+
+    <div class="container">
+        <h1>Welcome!</h1>
+        <div class="subtitle">UNKNØWNEXPIE</div>
+
+        <div class="buttons">
+            <!-- ВСТАВЬ СВОЙ USER ID DISCORD ВМЕСТО ТВОЙ_ID_DISCORD -->
+            <a href="https://discord.com/users/1419181322865479751" target="_blank" class="btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+                <span>Discord</span>
+            </a>
+
+            <a href="https://www.roblox.com/users/4672249027/profile" target="_blank" class="btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/>
+                </svg>
+                <span>Roblox</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
